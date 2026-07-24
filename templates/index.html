@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Gmail SMTP Email Test</title>
+    <title>MMMS Email Notification Test</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -9,13 +9,28 @@
         }
 
         .box {
-            max-width: 650px;
+            max-width: 700px;
             padding: 25px;
             border: 1px solid #ddd;
             border-radius: 10px;
         }
 
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            max-width: 450px;
+            padding: 10px;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
         button {
+            margin-top: 18px;
             padding: 12px 20px;
             font-size: 16px;
             cursor: pointer;
@@ -33,24 +48,39 @@
             margin-top: 15px;
             font-size: 14px;
             color: #555;
+            line-height: 1.5;
         }
     </style>
 </head>
 <body>
     <div class="box">
-        <h2>Gmail SMTP Email Test</h2>
+        <h2>MMMS Email Notification Test</h2>
 
-        <p>This test app sends one email to:</p>
-        <strong>vishal.chand@usp.ac.fj</strong>
+        <p>Enter a USP email address and send a test notification.</p>
 
         <form method="POST" action="/send-test-email">
-            <p>
-                <button type="submit">Send Test Email</button>
-            </p>
+            <label for="to_email">Recipient email</label>
+            <input
+                type="email"
+                id="to_email"
+                name="to_email"
+                placeholder="example@usp.ac.fj"
+                required
+            >
+
+            <label for="access_code">Access code</label>
+            <input
+                type="password"
+                id="access_code"
+                name="access_code"
+                placeholder="Enter test access code"
+            >
+
+            <button type="submit">Send Test Email</button>
         </form>
 
         <div class="note">
-            Use a Gmail App Password, not your normal Gmail password.
+            This test only allows email addresses ending with <strong>@usp.ac.fj</strong>.
         </div>
 
         {% with messages = get_flashed_messages() %}
